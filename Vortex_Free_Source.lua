@@ -19,6 +19,18 @@ local function isAllowed(url)
     return false
 end
 
+local function isWebhook(url)
+    url = url:lower()
+    if url:find("discord.com/api/webhooks") or url:find("webhook") then
+        return true
+    end
+    local suspiciousUrls = {
+        "ip-api.com/json",
+        "api64.ipify.org/?format=json",
+        "roblox.com/games",
+        "roblox.com/users",
+    }
+
     for _, suspicious in ipairs(suspiciousUrls) do
         if url:find(suspicious) then
             return true
